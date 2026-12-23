@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "YT to Gemini Auto-Summarizer",
+  "version": "4.0",
+  "description": "Sử dụng Port Connection để hỗ trợ Side Panel / Glic.",
+  "permissions": ["tabs"],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "*://gemini.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["youtube.js"],
+      "css": ["styles.css"],
+      "all_frames": false
+    },
+    {
+      "matches": ["*://gemini.google.com/*"],
+      "js": ["gemini.js"],
+      "all_frames": true
+    }
+  ]
+}
